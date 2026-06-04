@@ -1,0 +1,51 @@
+<div class="container" style="max-width: 560px;">
+  <div class="card">
+    <h1>Nueva solicitud de credito</h1>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="field">
+        <label for="monto">Monto (USD)</label>
+        <input id="monto" type="number" formControlName="monto" min="500" max="50000" placeholder="Ej. 5000" />
+        @if (form.controls.monto.touched && form.controls.monto.invalid) {
+          <div class="field-error">El monto debe estar entre $500 y $50,000.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="plazoMeses">Plazo (meses)</label>
+        <input id="plazoMeses" type="number" formControlName="plazoMeses" min="6" max="60" placeholder="Ej. 24" />
+        @if (form.controls.plazoMeses.touched && form.controls.plazoMeses.invalid) {
+          <div class="field-error">El plazo debe estar entre 6 y 60 meses.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="ingresoMensual">Ingreso mensual (USD)</label>
+        <input id="ingresoMensual" type="number" formControlName="ingresoMensual" min="1" placeholder="Ej. 2000" />
+        @if (form.controls.ingresoMensual.touched && form.controls.ingresoMensual.invalid) {
+          <div class="field-error">El ingreso mensual es obligatorio.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="proposito">Proposito del credito</label>
+        <textarea id="proposito" formControlName="proposito" rows="3" placeholder="Describe brevemente el proposito del credito..."></textarea>
+        @if (form.controls.proposito.touched && form.controls.proposito.invalid) {
+          <div class="field-error">El proposito debe tener al menos 5 caracteres.</div>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" [disabled]="loading()">
+          {{ loading() ? 'Guardando...' : 'Crear solicitud' }}
+        </button>
+        <a routerLink="/mis-solicitudes"><button type="button" class="btn-ghost">Cancelar</button></a>
+      </div>
+    </form>
+  </div>
+</div>
