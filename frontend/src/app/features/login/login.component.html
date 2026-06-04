@@ -1,0 +1,36 @@
+<div class="container" style="max-width: 420px; margin-top: 80px;">
+  <div class="card">
+    <h1>Iniciar sesion</h1>
+    <p class="muted">Accede para gestionar las solicitudes de credito.</p>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="username">Usuario</label>
+        <input id="username" type="text" formControlName="username" autocomplete="username" />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <div class="field-error">El usuario es obligatorio.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Contrasena</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="field-error">La contrasena es obligatoria.</div>
+        }
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%;" [disabled]="loading()">
+        {{ loading() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+      <p style="text-align: center; margin-top: 16px; font-size: 0.9rem;" class="muted">
+        ¿No tienes cuenta? <a routerLink="/registro">Registrate</a>
+      </p>
+    </form>
+  </div>
+</div>
