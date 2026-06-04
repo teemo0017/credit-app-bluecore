@@ -1,0 +1,42 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: credit-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://prueba.cluster-cbyco0wyw688.us-east-1.rds.amazonaws.com:3306/Examen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:Test1}
+    password: ${DB_PASSWORD:Bluecore}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+    show-sql: false
+
+# Configuracion de la autenticacion JWT
+app:
+  jwt:
+    # Clave secreta en Base64 (HS256). Sobrescribir via variable de entorno en produccion.
+    secret: ${JWT_SECRET:Ym91ZS1jb3JlLWNyZWRpdC1zZWNyZXQta2V5LXN1cGVyLXNlZ3VyYS0yMDI2LWRlbW8=}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  admin:
+    usuario: ${ADMIN_USUARIO:admin}
+    contrasena: ${ADMIN_CONTRASENA:admin1234}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    org.springframework.security: INFO
