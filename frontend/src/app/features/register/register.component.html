@@ -1,0 +1,101 @@
+<div class="container" style="max-width: 600px; margin-top: 60px; margin-bottom: 60px;">
+  <div class="card">
+    <h1>Crear cuenta</h1>
+    <p class="muted">Completa tus datos para registrarte en el sistema.</p>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Nombre completo -->
+      <div class="field">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Juan Perez" autocomplete="name" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <div class="field-error">El nombre debe tener al menos 3 caracteres.</div>
+        }
+      </div>
+
+      <!-- Usuario y Correo -->
+      <div class="form-grid">
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" type="text" formControlName="usuario" placeholder="Ej. jperez" autocomplete="username" />
+          @if (form.controls.usuario.touched && form.controls.usuario.invalid) {
+            <div class="field-error">Minimo 3 caracteres.</div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="correo">Correo electronico</label>
+          <input id="correo" type="email" formControlName="correo" placeholder="ejemplo@correo.com" autocomplete="email" />
+          @if (form.controls.correo.touched && form.controls.correo.invalid) {
+            <div class="field-error">Ingresa un correo valido.</div>
+          }
+        </div>
+      </div>
+
+      <!-- Contrasena -->
+      <div class="field">
+        <label for="contrasena">Contrasena</label>
+        <input id="contrasena" type="password" formControlName="contrasena" autocomplete="new-password" placeholder="Minimo 8 caracteres" />
+        @if (form.controls.contrasena.touched && form.controls.contrasena.invalid) {
+          <div class="field-error">La contrasena debe tener al menos 8 caracteres.</div>
+        }
+      </div>
+
+      <!-- Edad y Sexo -->
+      <div class="form-grid">
+        <div class="field">
+          <label for="edad">Edad</label>
+          <input id="edad" type="number" formControlName="edad" min="18" max="100" placeholder="Ej. 30" />
+          @if (form.controls.edad.touched && form.controls.edad.invalid) {
+            <div class="field-error">Edad debe ser entre 18 y 100 anos.</div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="sexo">Sexo</label>
+          <select id="sexo" formControlName="sexo">
+            <option value="" disabled>Selecciona...</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+            <option value="OTRO">Prefiero no decir</option>
+          </select>
+          @if (form.controls.sexo.touched && form.controls.sexo.invalid) {
+            <div class="field-error">Selecciona una opcion.</div>
+          }
+        </div>
+      </div>
+
+      <!-- Identificacion y Telefono -->
+      <div class="form-grid">
+        <div class="field">
+          <label for="identificacion">Identificacion</label>
+          <input id="identificacion" type="text" formControlName="identificacion" placeholder="Ej. 00000000-0" />
+          @if (form.controls.identificacion.touched && form.controls.identificacion.invalid) {
+            <div class="field-error">Ingresa un numero de identificacion valido.</div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="telefono">Numero de telefono</label>
+          <input id="telefono" type="tel" formControlName="telefono" placeholder="Ej. 7000-0000" autocomplete="tel" />
+          @if (form.controls.telefono.touched && form.controls.telefono.invalid) {
+            <div class="field-error">Ingresa un numero de telefono valido.</div>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%;" [disabled]="loading()">
+        {{ loading() ? 'Registrando...' : 'Crear cuenta' }}
+      </button>
+
+      <p style="text-align: center; margin-top: 16px; font-size: 0.9rem;" class="muted">
+        ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesion</a>
+      </p>
+    </form>
+  </div>
+</div>
