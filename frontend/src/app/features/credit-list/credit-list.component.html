@@ -1,0 +1,94 @@
+<div class="topbar">
+  <strong>{{ auth.isAdmin() ? 'Panel Administrador' : 'Mis Solicitudes' }}</strong>
+  <div class="actions">
+    @if (auth.isUsuario()) {
+      <a routerLink="/mis-solicitudes/nueva"><button class="btn-primary">+ Nueva solicitud</button></a>
+    }
+    <button class="btn-ghost" (click)="logout()">Cerrar sesion</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="row" style="margin-bottom: 16px;">
+      <h2 style="margin: 0;">Solicitudes de credito</h2>
+      <div class="spacer"></div>
+
+      @if (auth.isAdmin()) {
+        <div>
+          <label for="filtro">Filtrar por estado</label>
+          <select id="filtro" [ngModel]="estadoFiltro()" (ngModelChange)="onFiltroChange($event)">
+            <option value="">Todas</option>
+            @for (e of estados; track e) {
+              <option [value]="e">{{ e }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">{{ errorMessage() }}</div>
+    }
+
+    @if (loading()) {
+      <p class="muted">Cargando...</p>
+    } @else if (solicitudes().length === 0) {
+      <p class="muted">No hay solicitudes para mostrar.</p>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              @if (auth.isAdmin()) {
+                <th>Cliente</th>
+                <th>Identificacion</th>
+              }
+              <th>Monto</th>
+              <th>Plazo</th>
+              <th>Cuota</th>
+              <th>Tasa</th>
+              <th>Estado</th>
+              <th>Comentario</th>
+              <th>Fecha</th>
+              @if (auth.isAdmin()) {
+                <th>Acciones</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (sol of solicitudes(); track sol.id) {
+              <tr>
+                <td>{{ sol.id }}</td>
+                @if (auth.isAdmin()) {
+                  <td>{{ sol.clienteNombre }}</td>
+                  <td>{{ sol.clienteIdentificacion }}</td>
+                }
+                <td>{{ sol.monto | currency:'USD':'symbol':'1.0-2' }}</td>
+                <td>{{ sol.plazoMeses }} meses</td>
+                <td>{{ sol.cuotaMensual | currency:'USD':'symbol':'1.0-2' }}</td>
+                <td>{{ sol.tasaInteres }}%</td>
+                <td><span class="badge badge-{{ sol.estado }}">{{ sol.estado }}</span></td>
+                <td class="muted wrap">{{ sol.comentario || '—' }}</td>
+                <td class="muted">{{ sol.fechaCreacion | date:'dd/MM/yy HH:mm' }}</td>
+                @if (auth.isAdmin()) {
+                  <td>
+                    @if (sol.estado === 'PENDIENTE') {
+                      <div class="actions-cell">
+                        <button class="btn-approve" (click)="decidir(sol, 'APROBADO')">Aprobar</button>
+                        <button class="btn-reject"  (click)="decidir(sol, 'RECHAZADO')">Rechazar</button>
+                      </div>
+                    } @else {
+                      <span class="muted">—</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
