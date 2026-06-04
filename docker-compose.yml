@@ -1,0 +1,33 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: credit-backend
+    environment:
+      # Base de datos en AWS RDS — los valores por defecto ya apuntan al cluster de pruebas.
+      # Sobrescribir para apuntar a otro entorno.
+      DB_URL: ${DB_URL:-jdbc:mysql://prueba.cluster-cbyco0wyw688.us-east-1.rds.amazonaws.com:3306/Examen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+      DB_USERNAME: ${DB_USERNAME:-Test1}
+      DB_PASSWORD: ${DB_PASSWORD:-Bluecore}
+      # JWT
+      JWT_SECRET: ${JWT_SECRET:-Ym91ZS1jb3JlLWNyZWRpdC1zZWNyZXQta2V5LXN1cGVyLXNlZ3VyYS0yMDI2LWRlbW8=}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+      # Administrador inicial creado al arrancar (si no existe)
+      ADMIN_USUARIO: ${ADMIN_USUARIO:-admin}
+      ADMIN_CONTRASENA: ${ADMIN_CONTRASENA:-admin1234}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    container_name: credit-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "4200:80"
